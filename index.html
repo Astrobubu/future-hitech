@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="htmlRoot">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1b2a">
+    <title>Future Hitech Technical Services | MEP Solutions Dubai</title>
+    <meta name="description" content="Future Hitech Technical Services - Delivering reliable, professional, and on-time solutions for Mechanical, Electrical & Plumbing (MEP) services in Dubai, UAE.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e8701d;
+            --primary-dark: #c55a10;
+            --primary-light: #ff9247;
+            --navy: #1b2b4b;
+            --navy-deep: #0d1b2a;
+            --navy-2: #142236;
+            --navy-3: #1e3354;
+            --navy-4: #264060;
+            --light: #f0f4f8;
+            --text-light: #c8d6e5;
+            --text-muted: #7f8fa6;
+            --whatsapp: #25d366;
+            --orange-gradient: linear-gradient(135deg, #e8701d 0%, #ff9247 50%, #c55a10 100%);
+            --navy-gradient: linear-gradient(135deg, #1b2b4b 0%, #264060 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--navy-deep);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Subtle grid overlay for tech feel */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(232,112,29,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232,112,29,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--navy-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        /* ═══ HEADER ═══ */
+        .main-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: transparent;
+            backdrop-filter: none;
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .main-header.scrolled {
+            background: rgba(13, 27, 42, 0.97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(232,112,29,0.15);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 44px;
+            width: auto;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .brand-text .name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .brand-text .name .future { color: var(--navy-3); color: #fff; }
+        .brand-text .name .hitech { color: var(--primary); }
+
+        .brand-text .sub {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social-nav a {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid rgba(232,112,29,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .social-nav a:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ═══ HERO ═══ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                linear-gradient(135deg, rgba(13,27,42,0.94) 0%, rgba(13,27,42,0.6) 50%, rgba(13,27,42,0.88) 100%),
+                url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* Hexagonal tech pattern overlay */
+        .hero-hex {
+            position: absolute;
+            top: 0; right: 0;
+            width: 50%; height: 100%;
+            opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92' viewBox='0 0 80 92'%3E%3Cpath d='M40 0 L80 23 L80 69 L40 92 L0 69 L0 23 Z' fill='none' stroke='%23e8701d' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 80px 92px;
+        }
+
+        .hero-circuit {
+            position: absolute;
+            bottom: 10%;
+            right: 5%;
+            width: 300px;
+            height: 300px;
+            border: 2px solid rgba(232,112,29,0.08);
+            border-radius: 12px;
+            transform: rotate(45deg);
+        }
+
+        .hero-circuit::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid rgba(232,112,29,0.05);
+            border-radius: 8px;
+        }
+
+        .hero-circuit::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: -40px;
+            width: 40px; height: 2px;
+            background: rgba(232,112,29,0.1);
+        }
+
+        /* Animated pipeline line */
+        .hero-pipeline {
+            position: absolute;
+            top: 20%;
+            right: 0;
+            width: 55%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(232,112,29,0.15), transparent);
+            animation: pipeFlow 4s ease-in-out infinite;
+        }
+
+        @keyframes pipeFlow {
+            0%, 100% { opacity: 0.3; transform: scaleX(0.5); transform-origin: right; }
+            50% { opacity: 1; transform: scaleX(1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 40px 80px;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(232,112,29,0.1);
+            border: 1px solid rgba(232,112,29,0.25);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 28px;
+            animation: fadeInUp 0.8s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(40px, 5.5vw, 72px);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero-title .orange {
+            background: var(--orange-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(18px, 2.2vw, 26px);
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            letter-spacing: 1px;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-contact-line {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease 0.35s both;
+        }
+
+        .hero-contact-line a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hero-contact-line .wa-link { color: var(--whatsapp); }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn-primary-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--orange-gradient);
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(232,112,29,0.35);
+            color: #fff;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--primary);
+            padding: 14px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(232,112,29,0.15);
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .stat-num {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 46px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stat-num span { font-size: 20px; }
+        .stat-label { font-size: 14px; color: var(--text-muted); font-weight: 600; margin-top: 6px; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══ SERVICE PILLARS (MEP Trio) ═══ */
+        .pillars-section {
+            position: relative;
+            z-index: 10;
+            margin-top: -80px;
+            padding: 0 40px;
+            padding-bottom: 60px;
+        }
+
+        .pillars-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .pillar-card {
+            background: var(--navy-2);
+            border: 1px solid rgba(232,112,29,0.15);
+            border-radius: 16px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 4px;
+            background: var(--orange-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pillar-card:hover::before { transform: scaleX(1); }
+
+        .pillar-card:hover {
+            border-color: rgba(232,112,29,0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+        }
+
+        .pillar-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(232,112,29,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+            margin: 0 auto 18px;
+            border: 2px solid rgba(232,112,29,0.2);
+        }
+
+        .pillar-card h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pillar-card p { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+
+        /* ═══ QUOTE FORM ═══ */
+        .quote-section {
+            background: var(--navy-2);
+            padding: 80px 40px;
+        }
+
+        .quote-box {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--navy);
+            border: 1px solid rgba(232,112,29,0.2);
+            border-radius: 16px;
+            padding: 40px 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .quote-box h2 { text-align: center; font-family: 'Rajdhani', sans-serif; font-size: 30px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .quote-box > p { text-align: center; color: var(--text-muted); font-size: 16px; margin-bottom: 30px; }
+
+        .quote-form {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .quote-form input, .quote-form select {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(232,112,29,0.2);
+            background: var(--navy-2);
+            color: #fff;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .quote-form input::placeholder { color: var(--text-muted); }
+        .quote-form input:focus, .quote-form select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(232,112,29,0.1); }
+
+        .quote-form select { cursor: pointer; color: var(--text-muted); }
+        .quote-form select option { background: var(--navy-2); color: #fff; }
+
+        .quote-form button {
+            padding: 14px 40px;
+            background: var(--orange-gradient);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .quote-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(232,112,29,0.3); }
+
+        /* ═══ SECTIONS ═══ */
+        .section { padding: 100px 40px; }
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 60px; }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 16px;
+        }
+
+        .section-label::before, .section-label::after {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(28px, 3.5vw, 42px);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-title .orange { color: var(--primary); }
+        .section-desc { font-size: 17px; color: var(--text-muted); line-height: 1.9; }
+
+        /* ═══ WHY US ═══ */
+        .why-section { background: var(--navy-2); }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            background: var(--navy-3);
+            border: 1px solid rgba(232,112,29,0.08);
+            border-radius: 14px;
+            padding: 36px 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 3px;
+            background: var(--orange-gradient);
+            transition: width 0.4s ease;
+        }
+
+        .why-card:hover::before { width: 100%; }
+
+        .why-card:hover {
+            border-color: rgba(232,112,29,0.3);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .why-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(232,112,29,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .why-card h3 { font-family: 'Rajdhani', sans-serif; font-size: 21px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .why-card p { font-size: 15px; color: var(--text-muted); line-height: 1.9; }
+
+        /* ═══ SERVICES ═══ */
+        .services-section {
+            background: var(--navy-deep);
+            position: relative;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(232,112,29,0.03) 0%, transparent 60%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .svc-card {
+            background: var(--navy-2);
+            border: 1px solid rgba(232,112,29,0.08);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .svc-card:hover {
+            border-color: rgba(232,112,29,0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+        }
+
+        .svc-img-wrap { overflow: hidden; position: relative; }
+
+        .svc-img-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 50%;
+            background: linear-gradient(to top, var(--navy-2), transparent);
+        }
+
+        .svc-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .svc-card:hover .svc-img { transform: scale(1.08); }
+
+        .svc-body { padding: 24px 28px 28px; }
+        .svc-body h3 { font-family: 'Rajdhani', sans-serif; font-size: 21px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .svc-body p { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+
+        /* ═══ PROJECTS ═══ */
+        .projects-section { background: var(--navy-2); }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .proj-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .proj-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .proj-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(13,27,42,0.85) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .proj-card:hover img { transform: scale(1.1); }
+        .proj-card:hover::after { opacity: 1; }
+        .proj-card:hover .proj-label { opacity: 1; transform: translateY(0); }
+
+        .proj-label {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 24px;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+        }
+
+        .proj-label span {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ═══ ABOUT ═══ */
+        .about-section { background: var(--navy-deep); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-img-wrap {
+            position: relative;
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .about-img-accent {
+            position: absolute;
+            bottom: -16px;
+            right: -16px;
+            width: 140px;
+            height: 140px;
+            border: 3px solid var(--primary);
+            border-radius: 12px;
+            opacity: 0.25;
+        }
+
+        .about-text h2 { font-family: 'Rajdhani', sans-serif; font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 20px; line-height: 1.2; }
+        .about-text h2 .orange { color: var(--primary); }
+        .about-text p { font-size: 16px; color: var(--text-muted); line-height: 2; margin-bottom: 20px; }
+
+        .mgr-card {
+            background: var(--navy-3);
+            border: 1px solid rgba(232,112,29,0.15);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .mgr-avatar {
+            width: 64px; height: 64px;
+            border-radius: 10px;
+            background: rgba(232,112,29,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .mgr-info h4 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+        .mgr-info .role { font-size: 13px; color: var(--primary); font-weight: 600; }
+        .mgr-info .phone { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+        .mgr-info .phone a { color: var(--text-light); text-decoration: none; }
+        .mgr-info .phone a:hover { color: var(--primary); }
+
+        /* ═══ FAQ ═══ */
+        .faq-section { background: var(--navy-2); }
+        .faq-list { max-width: 850px; margin: 0 auto; }
+
+        .faq-item {
+            border: 1px solid rgba(232,112,29,0.08);
+            border-radius: 10px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            background: var(--navy-3);
+            transition: border-color 0.3s;
+        }
+
+        .faq-item.active { border-color: rgba(232,112,29,0.3); }
+
+        .faq-q {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 28px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            transition: color 0.3s;
+            user-select: none;
+        }
+
+        .faq-q:hover { color: var(--primary); }
+        .faq-q i { color: var(--primary); font-size: 14px; transition: transform 0.3s; }
+        .faq-item.active .faq-q i { transform: rotate(180deg); }
+
+        .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-item.active .faq-a { max-height: 300px; }
+        .faq-a-inner { padding: 0 28px 24px; font-size: 15px; color: var(--text-muted); line-height: 2; }
+
+        /* ═══ FOOTER ═══ */
+        footer {
+            background: var(--navy-deep);
+            border-top: 1px solid rgba(232,112,29,0.1);
+            padding: 80px 40px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand img { height: 36px; }
+        .footer-about p { font-size: 14px; color: var(--text-muted); line-height: 1.9; margin-bottom: 20px; }
+
+        .footer-social { display: flex; gap: 10px; }
+
+        .footer-social a {
+            width: 40px; height: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(232,112,29,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        .footer-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 24px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+
+        .ft-contact { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+        .ft-contact i { color: var(--primary); font-size: 16px; margin-top: 4px; width: 20px; text-align: center; }
+        .ft-contact span, .ft-contact a { color: var(--text-muted); text-decoration: none; font-size: 14px; line-height: 1.7; }
+        .ft-contact a:hover { color: var(--primary); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 50px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(232,112,29,0.1);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ═══ FLOATING WA ═══ */
+        .floating-wa {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            width: 60px; height: 60px;
+            background: var(--whatsapp);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+            transition: all 0.3s;
+            animation: pulseWa 2s infinite;
+        }
+
+        .floating-wa:hover { transform: scale(1.1); color: #fff; }
+
+        @keyframes pulseWa {
+            0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 6px 40px rgba(37,211,102,0.6); }
+        }
+
+        /* ═══ SCROLL REVEAL ═══ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ═══ MOBILE NAV ═══ */
+        .mobile-nav {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 80%; max-width: 360px;
+            height: 100vh;
+            background: var(--navy-2);
+            z-index: 2000;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 80px 30px 30px;
+            border-left: 1px solid rgba(232,112,29,0.15);
+        }
+
+        .mobile-nav.open { right: 0; }
+
+        .mob-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .mob-overlay.open { opacity: 1; visibility: visible; }
+
+        .mob-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mob-links { list-style: none; padding: 0; }
+        .mob-links li { margin-bottom: 8px; }
+
+        .mob-links a {
+            display: block;
+            padding: 14px 0;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: color 0.3s;
+        }
+
+        .mob-links a:hover { color: var(--primary); }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media (max-width: 991px) {
+            .nav-links, .social-nav { display: none; }
+            .nav-toggle { display: block; }
+            .navbar-container { padding: 10px 20px; }
+            .hero-content { padding: 100px 20px 60px; }
+            .hero-stats { gap: 24px; flex-wrap: wrap; }
+            .hero-hex { display: none; }
+            .pillars-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .section { padding: 70px 20px; }
+            .quote-section { padding: 60px 20px; }
+            .quote-box { padding: 30px 24px; }
+        }
+
+        @media (max-width: 767px) {
+            .navbar-container { padding: 8px 16px; }
+            .brand-logo { height: 34px; }
+            .brand-text .name { font-size: 18px; letter-spacing: 2px; }
+            .brand-text .sub { font-size: 8px; letter-spacing: 1.5px; }
+            .nav-toggle { font-size: 22px; }
+
+            .hero { min-height: auto; }
+            .hero-content { padding: 90px 18px 50px; }
+            .hero-badge { font-size: 12px; padding: 7px 14px; margin-bottom: 20px; letter-spacing: 1px; }
+            .hero-title { font-size: 34px; }
+            .hero-tagline { font-size: 17px; margin-bottom: 14px; }
+            .hero-desc { font-size: 15px; margin-bottom: 12px; line-height: 1.7; }
+            .hero-contact-line { font-size: 14px; margin-bottom: 22px; }
+            .hero-buttons { gap: 12px; }
+            .btn-primary-cta, .btn-outline { padding: 12px 26px; font-size: 15px; }
+            .hero-stats { margin-top: 34px; padding-top: 22px; gap: 16px; justify-content: space-between; }
+            .stat-num { font-size: 32px; }
+            .stat-label { font-size: 12px; }
+
+            .pillars-section { padding: 0 16px; margin-top: -50px; }
+            .pillars-grid { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+            .pillar-card { padding: 22px 14px; border-radius: 12px; }
+            .pillar-icon { width: 48px; height: 48px; font-size: 22px; margin-bottom: 12px; }
+            .pillar-card h3 { font-size: 15px; letter-spacing: 0; }
+            .pillar-card p { font-size: 12px; line-height: 1.6; }
+
+            .quote-section { padding: 40px 16px; }
+            .quote-box { padding: 26px 20px; border-radius: 12px; }
+            .quote-box h2 { font-size: 22px; }
+            .quote-box > p { font-size: 14px; margin-bottom: 20px; }
+            .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .quote-form input, .quote-form select { min-width: unset; width: 100%; padding: 12px 16px; font-size: 14px; border-radius: 8px; }
+            .quote-form button { grid-column: 1 / -1; padding: 13px; font-size: 15px; border-radius: 8px; }
+
+            .section { padding: 56px 16px; }
+            .section-header { margin-bottom: 34px; }
+            .section-title { font-size: 26px; margin-bottom: 12px; }
+            .section-desc { font-size: 15px; }
+            .section-label { font-size: 12px; letter-spacing: 2px; margin-bottom: 12px; }
+
+            .why-grid { grid-template-columns: 1fr 1fr !important; gap: 14px; }
+            .why-card { padding: 22px 18px; border-radius: 12px; }
+            .why-icon { width: 44px; height: 44px; font-size: 18px; border-radius: 8px; margin-bottom: 14px; }
+            .why-card h3 { font-size: 16px; margin-bottom: 8px; }
+            .why-card p { font-size: 13px; line-height: 1.7; }
+
+            .services-grid { grid-template-columns: 1fr 1fr !important; gap: 14px; }
+            .svc-img { height: 150px; }
+            .svc-body { padding: 16px 16px 20px; }
+            .svc-body h3 { font-size: 15px; margin-bottom: 8px; }
+            .svc-body p { font-size: 12px; line-height: 1.7; }
+
+            .projects-grid { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+            .proj-card { border-radius: 8px; }
+
+            .about-section .about-grid { gap: 28px; }
+            .about-img-wrap img { height: 260px; border-radius: 12px; }
+            .about-img-accent { display: none; }
+            .about-section .about-text,
+            .about-section .about-text h2,
+            .about-section .about-text p { text-align: center !important; }
+            .about-text h2 { font-size: 26px; }
+            .about-text p { font-size: 15px; line-height: 1.8; margin-bottom: 14px; }
+            .about-text .section-label { justify-content: center !important; }
+            .mgr-card { padding: 18px; gap: 16px; border-radius: 10px; flex-direction: column; align-items: center; text-align: center !important; }
+            .mgr-avatar { width: 50px; height: 50px; font-size: 22px; }
+            .mgr-info h4 { font-size: 16px; }
+
+            .faq-q { padding: 18px 20px; font-size: 15px; }
+            .faq-a-inner { padding: 0 20px 20px; font-size: 14px; }
+
+            .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px; }
+            footer { padding: 44px 16px 22px; }
+            .footer-title { font-size: 16px; margin-bottom: 16px; }
+            .footer-about p { font-size: 13px; }
+            .footer-social a { width: 36px; height: 36px; }
+            .footer-links a { font-size: 13px; }
+            .ft-contact { font-size: 13px; gap: 10px; margin-bottom: 12px; }
+            .footer-bottom { font-size: 12px; margin-top: 28px; padding-top: 18px; }
+
+            .floating-wa { width: 50px; height: 50px; font-size: 24px; bottom: 18px; right: 18px; border-radius: 12px; }
+        }
+
+        @media (max-width: 380px) {
+            .hero-title { font-size: 26px; }
+            .hero-tagline { font-size: 14px; }
+            .brand-text .name { font-size: 14px; }
+            .brand-logo { height: 28px; }
+            .pillars-grid { grid-template-columns: 1fr; gap: 10px; }
+            .pillar-card { padding: 20px; }
+            .why-grid, .services-grid { gap: 8px; }
+            .why-card { padding: 16px 12px; }
+            .svc-img { height: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="main-header" id="mainHeader">
+    <div class="navbar-container">
+        <a href="#" class="brand">
+            <img src="logo.svg" alt="Future Hitech" class="brand-logo">
+            <div class="brand-text">
+                <span class="name"><span class="future">FUTURE </span><span class="hitech">HITECH</span></span>
+                <span class="sub">Technical Services</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="social-nav">
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <button class="nav-toggle" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mob-overlay" id="mobOverlay" onclick="toggleMobileNav()"></div>
+<nav class="mobile-nav" id="mobileNav">
+    <button class="mob-close" onclick="toggleMobileNav()"><i class="fas fa-times"></i></button>
+    <ul class="mob-links">
+        <li><a href="#hero" onclick="toggleMobileNav()">Home</a></li>
+        <li><a href="#services" onclick="toggleMobileNav()">Services</a></li>
+        <li><a href="#projects" onclick="toggleMobileNav()">Projects</a></li>
+        <li><a href="#about" onclick="toggleMobileNav()">About Us</a></li>
+        <li><a href="#faq" onclick="toggleMobileNav()">FAQ</a></li>
+        <li><a href="#contact" onclick="toggleMobileNav()">Contact</a></li>
+    </ul>
+    <div style="margin-top: 30px;">
+        <a href="https://api.whatsapp.com/send?phone=971547944110" target="_blank" class="btn-primary-cta" style="width:100%; justify-content:center; padding:12px; border-radius:8px; text-decoration:none;">
+            <i class="fab fa-whatsapp"></i>
+            Chat on WhatsApp
+        </a>
+    </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-hex"></div>
+    <div class="hero-pipeline"></div>
+    <div class="hero-circuit"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-cogs"></i>
+            Mechanical &middot; Electrical &middot; Plumbing
+        </div>
+        <h1 class="hero-title">
+            MEP Services<br>
+            <span class="orange">Done Right</span>
+        </h1>
+        <h2 class="hero-tagline">Delivering Reliable, Professional &amp; On-Time Solutions</h2>
+        <p class="hero-desc">Future Hitech Technical Services is your trusted partner for complete MEP solutions — from smart power systems and safe electrical installations to precision plumbing across residential, commercial, and industrial projects in Dubai.</p>
+        <p class="hero-contact-line">
+            For inquiries, call: <a href="tel:+971547944110">+971 54 794 4110</a>
+            or via <a href="https://api.whatsapp.com/send?phone=971547944110" class="wa-link">WhatsApp</a>
+        </p>
+        <div class="hero-buttons">
+            <a href="https://api.whatsapp.com/send?phone=971547944110" target="_blank" class="btn-primary-cta">
+                <i class="fab fa-whatsapp"></i>
+                Get in Touch
+            </a>
+            <a href="#services" class="btn-outline">
+                <i class="fas fa-tools"></i>
+                Our Services
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="stat-num" data-count="150">150<span>+</span></div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-num" data-count="500">500<span>+</span></div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="hero-stat">
+                <div class="stat-num">Dubai</div>
+                <div class="stat-label">United Arab Emirates</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ MEP PILLARS ═══ -->
+<section class="pillars-section">
+    <div class="pillars-grid">
+        <div class="pillar-card reveal">
+            <div class="pillar-icon"><i class="fas fa-snowflake"></i></div>
+            <h3>Mechanical</h3>
+            <p>HVAC systems, ventilation, air conditioning installation and maintenance for optimal climate control.</p>
+        </div>
+        <div class="pillar-card reveal">
+            <div class="pillar-icon"><i class="fas fa-bolt"></i></div>
+            <h3>Electrical</h3>
+            <p>Smart power solutions, wiring, panel installations, lighting systems and electrical safety compliance.</p>
+        </div>
+        <div class="pillar-card reveal">
+            <div class="pillar-icon"><i class="fas fa-faucet"></i></div>
+            <h3>Plumbing</h3>
+            <p>Water supply, drainage systems, pipe fitting, sanitary installations and leak detection services.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ QUOTE FORM ═══ -->
+<section class="quote-section" id="quote">
+    <div class="quote-box reveal">
+        <h2>Get a Free Consultation</h2>
+        <p>Contact us today for a free assessment of your MEP requirements</p>
+        <form class="quote-form" id="quoteForm">
+            <input type="text" placeholder="Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <select>
+                <option value="" disabled selected>Service Type</option>
+                <option value="Mechanical / HVAC">Mechanical / HVAC</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Full MEP">Full MEP</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+            <input type="text" placeholder="Location">
+            <button type="submit">Send Request</button>
+        </form>
+    </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="section why-section" id="why">
+    <div class="section-header reveal">
+        <div class="section-label">Why Us</div>
+        <h2 class="section-title">Why Choose <span class="orange">Future Hitech</span>?</h2>
+        <p class="section-desc">We combine technical expertise with modern solutions, delivering MEP services that meet the highest standards of safety, efficiency, and reliability.</p>
+    </div>
+    <div class="why-grid">
+        <div class="why-card reveal">
+            <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Safe Solutions</h3>
+            <p>Every project is built with safety at its core. We adhere to international safety codes and standards, ensuring reliable and hazard-free installations.</p>
+        </div>
+        <div class="why-card reveal">
+            <div class="why-icon"><i class="fas fa-clock"></i></div>
+            <h3>On-Time Delivery</h3>
+            <p>We understand that time is money. Our projects are completed on schedule with precise planning and efficient project management.</p>
+        </div>
+        <div class="why-card reveal">
+            <div class="why-icon"><i class="fas fa-user-cog"></i></div>
+            <h3>Expert Team</h3>
+            <p>Our team of certified MEP engineers and technicians brings years of hands-on experience across residential, commercial, and industrial projects.</p>
+        </div>
+        <div class="why-card reveal">
+            <div class="why-icon"><i class="fas fa-hand-holding-usd"></i></div>
+            <h3>Competitive Pricing</h3>
+            <p>Quality MEP services at fair prices. We provide transparent quotes with no hidden costs, offering the best value for your investment.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="section services-section" id="services">
+    <div class="section-header reveal">
+        <div class="section-label">Our Services</div>
+        <h2 class="section-title">Complete <span class="orange">MEP</span> Solutions</h2>
+        <p class="section-desc">From design to installation and maintenance, we provide end-to-end MEP services tailored to your project requirements.</p>
+    </div>
+    <div class="services-grid">
+        <div class="svc-card reveal">
+            <div class="svc-img-wrap">
+                <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80" alt="HVAC Systems" class="svc-img">
+            </div>
+            <div class="svc-body">
+                <h3>HVAC & Air Conditioning</h3>
+                <p>Design, installation, and maintenance of heating, ventilation, and air conditioning systems for residential and commercial spaces.</p>
+            </div>
+        </div>
+        <div class="svc-card reveal">
+            <div class="svc-img-wrap">
+                <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Electrical Systems" class="svc-img">
+            </div>
+            <div class="svc-body">
+                <h3>Electrical Systems</h3>
+                <p>Complete electrical installations including power distribution, lighting, panel boards, cabling, and smart home automation systems.</p>
+            </div>
+        </div>
+        <div class="svc-card reveal">
+            <div class="svc-img-wrap">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Plumbing Services" class="svc-img">
+            </div>
+            <div class="svc-body">
+                <h3>Plumbing & Drainage</h3>
+                <p>Expert plumbing solutions including water supply systems, drainage, pipe fitting, sanitary installations, and water heater services.</p>
+            </div>
+        </div>
+        <div class="svc-card reveal">
+            <div class="svc-img-wrap">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Fire Fighting Systems" class="svc-img">
+            </div>
+            <div class="svc-body">
+                <h3>Fire Fighting Systems</h3>
+                <p>Installation and maintenance of fire suppression systems, fire alarms, sprinklers, and fire safety compliance for buildings.</p>
+            </div>
+        </div>
+        <div class="svc-card reveal">
+            <div class="svc-img-wrap">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Maintenance Services" class="svc-img">
+            </div>
+            <div class="svc-body">
+                <h3>Maintenance & AMC</h3>
+                <p>Annual maintenance contracts and preventive maintenance programs to keep your mechanical, electrical, and plumbing systems running efficiently.</p>
+            </div>
+        </div>
+        <div class="svc-card reveal">
+            <div class="svc-img-wrap">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Villa MEP" class="svc-img">
+            </div>
+            <div class="svc-body">
+                <h3>Villa MEP Solutions</h3>
+                <p>Complete MEP packages for villas — powering your dream home with safety, precision, and trust from foundation to finishing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section class="section projects-section" id="projects">
+    <div class="section-header reveal">
+        <div class="section-label">Our Work</div>
+        <h2 class="section-title"><span class="orange">Future Hitech</span> Projects</h2>
+        <p class="section-desc">From luxury villas to commercial towers, our MEP installations are built to last. Every project reflects our commitment to precision and quality.</p>
+    </div>
+    <div class="projects-grid">
+        <div class="proj-card reveal">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Commercial Tower MEP">
+            <div class="proj-label"><span>Commercial MEP</span></div>
+        </div>
+        <div class="proj-card reveal">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Villa MEP Installation">
+            <div class="proj-label"><span>Villa MEP</span></div>
+        </div>
+        <div class="proj-card reveal">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Residential Complex">
+            <div class="proj-label"><span>Residential</span></div>
+        </div>
+        <div class="proj-card reveal">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Industrial MEP">
+            <div class="proj-label"><span>Industrial</span></div>
+        </div>
+        <div class="proj-card reveal">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Interior MEP Systems">
+            <div class="proj-label"><span>Interior Systems</span></div>
+        </div>
+        <div class="proj-card reveal">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Luxury Villa Project">
+            <div class="proj-label"><span>Luxury Villa</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section about-section" id="about">
+    <div class="about-grid">
+        <div class="about-img-wrap reveal">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=80" alt="Future Hitech Technical Services">
+            <div class="about-img-accent"></div>
+        </div>
+        <div class="about-text reveal">
+            <div class="section-label" style="justify-content: flex-start;">About Us</div>
+            <h2><span class="orange">Future Hitech</span><br>Technical Services</h2>
+            <p>Future Hitech Technical Services is a Dubai-based MEP company delivering reliable, professional, and on-time solutions for mechanical, electrical, and plumbing needs. We are your trusted partner for all things MEP.</p>
+            <p>From HVAC installations to smart electrical systems and precision plumbing — we combine technical expertise with modern solutions to power your projects with safety and efficiency. Our commitment to quality ensures every installation meets international standards.</p>
+            <div class="mgr-card">
+                <div class="mgr-avatar"><i class="fas fa-user-tie"></i></div>
+                <div class="mgr-info">
+                    <h4>Future Hitech Team</h4>
+                    <div class="role">Technical Services Division</div>
+                    <div class="phone"><a href="tel:+971547944110"><i class="fas fa-phone-alt" style="font-size:12px;"></i> +971 54 794 4110</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="section faq-section" id="faq">
+    <div class="section-header reveal">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">Frequently Asked <span class="orange">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+        <div class="faq-item reveal">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>What MEP services does Future Hitech offer?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a"><div class="faq-a-inner">We offer comprehensive MEP services including: HVAC system design and installation, electrical wiring and power distribution, plumbing and drainage systems, fire fighting system installation, maintenance contracts (AMC), and complete villa MEP packages. We serve residential, commercial, and industrial projects across Dubai.</div></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>What areas in Dubai do you serve?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a"><div class="faq-a-inner">We provide MEP services across all areas of Dubai and the UAE. Whether it's a villa in Jumeirah, a commercial tower in Business Bay, or an industrial facility in Al Quoz — our team is equipped to handle projects across the emirate.</div></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>How can I get a quote for my MEP project?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a"><div class="faq-a-inner">You can reach us via WhatsApp at +971 54 794 4110 or fill out the consultation form on our website. Our team will schedule a site visit, assess your requirements, and provide a detailed quotation within 48 hours.</div></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Do you offer maintenance contracts?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a"><div class="faq-a-inner">Yes, we offer Annual Maintenance Contracts (AMC) covering all MEP systems. Our preventive maintenance programs ensure your mechanical, electrical, and plumbing systems operate at peak efficiency, reducing downtime and extending equipment lifespan.</div></div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>What makes Future Hitech different from other MEP contractors?</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a"><div class="faq-a-inner">Future Hitech stands out through our commitment to reliability, professionalism, and on-time delivery. Our certified team uses modern tools and techniques, we provide transparent pricing, and we treat every project — from a small villa to a large commercial building — with the same dedication to quality and safety.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="contact">
+    <div class="footer-grid">
+        <div class="footer-about">
+            <div class="footer-brand">
+                <img src="logo.svg" alt="Future Hitech" style="height:32px;">
+                <div class="brand-text">
+                    <span class="name" style="font-size:17px;"><span class="future">FUTURE </span><span class="hitech">HITECH</span></span>
+                    <span class="sub" style="font-size:9px;">Technical Services</span>
+                </div>
+            </div>
+            <p>Future Hitech Technical Services — delivering reliable, professional, and on-time solutions for Mechanical, Electrical & Plumbing. MEP services done right.</p>
+            <div class="footer-social">
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://api.whatsapp.com/send?phone=971547944110" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-title">Services</h4>
+            <ul class="footer-links">
+                <li><a href="#services">HVAC & AC</a></li>
+                <li><a href="#services">Electrical Systems</a></li>
+                <li><a href="#services">Plumbing & Drainage</a></li>
+                <li><a href="#services">Fire Fighting</a></li>
+                <li><a href="#services">Maintenance & AMC</a></li>
+                <li><a href="#services">Villa MEP</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-title">Contact Us</h4>
+            <div class="ft-contact">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Dubai<br>United Arab Emirates</span>
+            </div>
+            <div class="ft-contact">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:+971547944110">+971 54 794 4110</a>
+            </div>
+            <div class="ft-contact">
+                <i class="fab fa-whatsapp"></i>
+                <a href="https://api.whatsapp.com/send?phone=971547944110" target="_blank">WhatsApp</a>
+            </div>
+            <div class="ft-contact">
+                <i class="fas fa-globe"></i>
+                <a href="https://www.future-hitech.com" target="_blank">www.future-hitech.com</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2024 Future Hitech Technical Services. All rights reserved.
+    </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://api.whatsapp.com/send?phone=971547944110" target="_blank" class="floating-wa"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+    // ═══ HEADER SCROLL ═══
+    window.addEventListener('scroll', () => {
+        document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ═══ MOBILE NAV ═══
+    function toggleMobileNav() {
+        document.getElementById('mobileNav').classList.toggle('open');
+        document.getElementById('mobOverlay').classList.toggle('open');
+    }
+
+    // ═══ FAQ ═══
+    function toggleFaq(el) {
+        const item = el.parentElement;
+        const wasActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!wasActive) item.classList.add('active');
+    }
+
+    // ═══ SCROLL REVEAL ═══
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ═══ ACTIVE NAV ═══
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+        });
+        navLinks.forEach(l => {
+            l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+        });
+    });
+
+    // ═══ COUNTERS ═══
+    function animateCounters() {
+        document.querySelectorAll('.stat-num[data-count]').forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-count'));
+            const startTime = performance.now();
+            function update(t) {
+                const p = Math.min((t - startTime) / 2000, 1);
+                const eased = 1 - Math.pow(1 - p, 3);
+                counter.innerHTML = Math.floor(target * eased) + '<span>+</span>';
+                if (p < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        });
+    }
+
+    const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) { animateCounters(); heroObs.disconnect(); }
+        });
+    }, { threshold: 0.3 });
+    heroObs.observe(document.querySelector('.hero-stats'));
+
+    // ═══ QUOTE FORM → WHATSAPP ═══
+    document.getElementById('quoteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const inputs = this.querySelectorAll('input, select');
+        let msg = 'Hello, I would like to inquire about your MEP services%0A';
+        const labels = ['Name', 'Phone', 'Service Type', 'Location'];
+        inputs.forEach((inp, i) => { if (inp.value) msg += labels[i] + ': ' + inp.value + '%0A'; });
+        window.open('https://api.whatsapp.com/send?phone=971547944110&text=' + msg, '_blank');
+    });
+
+    // ═══ SMOOTH SCROLL ═══
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+</body>
+</html>
